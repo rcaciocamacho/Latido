@@ -5,8 +5,8 @@ import QtQuick
 Canvas {
     id: spark
 
-    property color lineColor: "#00d4ff"
-    property color fillColor: "#00d4ff"
+    property color lineColor: "#94e2d5"
+    property color fillColor: "#94e2d5"
     property var series: []
     property real minY: 0
     property real maxY: 100

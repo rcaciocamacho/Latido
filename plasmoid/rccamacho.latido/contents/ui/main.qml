@@ -17,11 +17,11 @@ PlasmoidItem {
     readonly property color cDim:    Qt.alpha(Kirigami.Theme.textColor, 0.60)   // pies / captions
     readonly property color cCard:   Qt.alpha(Kirigami.Theme.textColor, 0.05)   // fondo de tarjeta
     readonly property color cBorder: Qt.alpha(Kirigami.Theme.textColor, 0.10)   // borde / track / divisor
-    readonly property color cOK:     "#2ecc71"   // verde  — en rango
-    readonly property color cWarn:   "#f39c12"   // ámbar  — aviso
-    readonly property color cErr:    "#e74c3c"   // rojo   — crítico
-    readonly property color cInfo:   "#3498db"   // azul   — acento informativo
-    readonly property color cBoost:  "#9b59b6"   // violeta — carga alta (tono propio, D2 23/11/2026)
+    readonly property color cOK:     "#a6e22e"   // verde  — en rango
+    readonly property color cWarn:   "#f9e2af"   // ámbar  — aviso
+    readonly property color cErr:    "#f38ba8"   // rojo   — crítico
+    readonly property color cInfo:   "#89b4fa"   // azul   — acento informativo
+    readonly property color cBoost:  "#cba6f7"   // malva — carga alta (tono propio, D2 23/11/2026)
 
     // medidas (escala LibreLinkUp)
     readonly property int rCard:   8
@@ -389,6 +389,13 @@ PlasmoidItem {
     //  PANEL EXPANDIDO
     // ============================================================
     fullRepresentation: Item {
+        // Barra de acento: degradado del prompt (tema de la casa)
+        GradienteCasa {
+            z: 10
+            anchors.top: parent.top
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: Math.max(0, parent.width - 24)
+        }
         implicitWidth: 330
         implicitHeight: mainCol.implicitHeight + 2 * root.mMargin
 
