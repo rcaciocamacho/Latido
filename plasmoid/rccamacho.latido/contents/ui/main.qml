@@ -259,15 +259,19 @@ PlasmoidItem {
     }
 
     // ---- tooltip del icono del panel (y «ficha» al pasar el ratón) ----
-    toolTipMainText: root.backendUp
-        ? "Latido — " + root.tempDisplay()
-          + (root.termDisponible ? " · " + root.estadoEtiqueta(root.termEstado) : "")
-        : "Latido — sin datos"
-    toolTipSubText: root.backendUp
-        ? [root.restanteTexto(),
-           root.fanAviso ? "ventilador: ¡sin respuesta!" : ""]
-              .filter(function(s) { return s !== "" }).join(" · ")
-        : "Backend no disponible"
+    // Tooltip responsive de la casa: el ancho es el natural del texto con tope y el
+    // alto el que pida el texto envuelto; fuentes y márgenes en gridUnits.
+    toolTipItem: TooltipCasa {
+        titulo: root.backendUp
+            ? "Latido — " + root.tempDisplay()
+              + (root.termDisponible ? " · " + root.estadoEtiqueta(root.termEstado) : "")
+            : "Latido — sin datos"
+        texto: root.backendUp
+            ? [root.restanteTexto(),
+               root.fanAviso ? "ventilador: ¡sin respuesta!" : ""]
+                  .filter(function(s) { return s !== "" }).join(" · ")
+            : "Backend no disponible"
+    }
 
     Timer {
         id: pollTimer
