@@ -408,9 +408,11 @@ PlasmoidItem {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.top: parent.top
+            anchors.bottom: parent.bottom
             anchors.leftMargin: root.mMargin
             anchors.rightMargin: root.mMargin
             anchors.topMargin: root.mMargin
+            anchors.bottomMargin: root.mMargin
             spacing: root.gSpace
 
             // ---------- tarjeta: mascota ----------
@@ -795,6 +797,9 @@ PlasmoidItem {
                     }
                 }
             }
+
+            // hueco elástico: el pie se queda pegado al borde inferior del popup
+            Item { Layout.fillHeight: true }
 
             // ---------- footer ----------
             RowLayout {
