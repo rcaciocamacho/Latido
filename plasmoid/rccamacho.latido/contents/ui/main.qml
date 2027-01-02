@@ -20,7 +20,9 @@ PlasmoidItem {
     readonly property color cOK:     "#a6e22e"   // verde  — en rango
     readonly property color cWarn:   "#f9e2af"   // ámbar  — aviso
     readonly property color cErr:    "#f38ba8"   // rojo   — crítico
-    readonly property color cInfo:   "#89b4fa"   // azul   — acento informativo
+    // acento del sistema: sigue al fondo de pantalla (accentColorFromWallpaper)
+    readonly property color cAccent: Kirigami.Theme.focusColor
+    readonly property color cInfo:   Qt.lighter(cAccent, 1.30)   // acento informativo = acento del sistema
     readonly property color cBoost:  "#cba6f7"   // malva — carga alta (tono propio, D2 23/11/2026)
 
     // medidas (escala LibreLinkUp)
